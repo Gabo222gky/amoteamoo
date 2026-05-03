@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Para mi vida ❤️ Nuestra familia con gatitos</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffdde8 0%, #f9bfcc 100%);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* fondo de sobres decorativos */
+        body::before {
+            content: "🐾";
+            font-size: 90px;
+            position: absolute;
+            bottom: 20px;
+            left: 15px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        body::after {
+            content: "💌";
+            font-size: 110px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        /* carta tipo sobre */
+        .love-letter {
+            position: relative;
+            z-index: 15;
+            max-width: 880px;
+            width: 100%;
+            background: #fffdf9;
+            border-radius: 32px 32px 28px 28px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+            overflow: hidden;
+        }
+
+        .love-letter:hover {
+            transform: scale(1.01);
+        }
+
+        /* franja de "sobre cerrado" */
+        .letter-top {
+            height: 32px;
+            background: #ffe3ea;
+            border-bottom: 2px solid #ffbfcc;
+        }
+
+        /* sello de amor */
+        .wax-seal {
+            position: absolute;
+            top: -12px;
+            right: 35px;
+            background: #e5486e;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            border: 2px solid #ffdd99;
+            color: #ffdd99;
+            font-size: 1.9rem;
+            z-index: 20;
+        }
+
+        /* contenido interior */
+        .letter-body {
+            padding: 1.8rem 2rem 2rem;
+            background: #fffdf9;
+        }
+
+        /* familia ilustrada mejorada + gatitos */
+        .family-illustration {
+            background: #fff5f7;
+            border-radius: 48px;
+            padding: 1rem 0.8rem 0.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(226, 90, 110, 0.1);
+            border: 1px solid #ffd9e0;
+            text-align: center;
+        }
+
+        .family-svg {
+            max-width: 100%;
+            height: auto;
+            width: 340px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .family-caption {
+            font-size: 0.75rem;
+            margin-top: 10px;
+            color: #b5516b;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* Gatitos GIF animados */
+        .kittens-gif-area {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 0.8rem 0 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .cat-gif {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background-color: #fff0f3;
+            border: 2px solid #ffb7c4;
+            transition: transform 0.2s;
+        }
+
+        .cat-gif:hover {
+            transform: scale(1.1);
+        }
+
+        .gif-label {
+            font-size: 0.7rem;
+            text-align: center;
+            color: #bc6980;
+            margin-top: 4px;
+        }
+
+        /* texto emotivo */
+        .greeting {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #bc3f5e;
+            text-align: center;
+            margin: 0.5rem 0 0.8rem;
+        }
+
+        .message {
+            color: #4d2e38;
+            line-height: 1.55;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background: #ffe0e6;
+            padding: 0 0.2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            color: #c13b5a;
+        }
+
+        .promise-box {
+            background: #fff0f4;
+            border-radius: 48px;
+            padding: 1.2rem;
+            text-align: center;
+            margin: 1.3rem 0;
+            border-left: 7px solid #ff7b8a;
+        }
+
+        .promise-box h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.9rem;
+            color: #c34162;
+            margin: 0.2rem 0;
+        }
+
+        .btn-hug {
+            background: #ff7b8a;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 5px 12px rgba(231, 90, 110, 0.4);
+            margin: 8px 0;
+        }
+
+        .btn-hug:hover {
+            background: #e95c74;
+            transform: translateY(-2px);
+        }
+
+        .extra-response {
+            background: #fef2f5;
+            border-radius: 35px;
+            padding: 0.8rem;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 1rem;
+            color: #b54260;
+            font-weight: 500;
+        }
+
+        .footer-note {
+            background: #ffecf1;
+            padding: 0.8rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #b85a6e;
+            border-top: 1px solid #ffd1da;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 560px) {
+            .letter-body {
+                padding: 1.2rem;
+            }
+            .greeting {
+                font-size: 1.8rem;
+            }
+            .family-svg {
+                width: 260px;
+            }
+            .cat-gif {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="love-letter">
+    <div class="letter-top"></div>
+    <div class="wax-seal">
+        <i class="fas fa-heart"></i>
+    </div>
+    <div class="letter-body">
+
+        <!-- ILUSTRACIÓN DE FAMILIA MEJORADA (papá, mamá, hijo + dos gatitos) -->
+        <div class="family-illustration">
+            <svg class="family-svg" viewBox="0 0 400 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- fondo casa simple -->
+                <rect x="150" y="100" width="100" height="60" fill="#FFE2B5" rx="8" />
+                <polygon points="145,100 250,100 200,70" fill="#F4B183" />
+                <rect x="190" y="125" width="25" height="35" fill="#D9946A" rx="3" />
+                <!-- Mamá (izq) -->
+                <circle cx="100" cy="60" r="17" fill="#F7CCD2" stroke="#CA6F86" stroke-width="1.2"/>
+                <path d="M100 77 L100 105 M85 86 L100 80 L115 86" stroke="#CA6F86" stroke-width="2" fill="none"/>
+                <path d="M78 112 L100 105 L122 112" stroke="#CA6F86" stroke-width="2" fill="none"/>
+                <!-- Papá (der) -->
+                <circle cx="300" cy="60" r="18" fill="#F7CCD2" stroke="#CA6F86" stroke-width="1.2"/>
+                <path d="M300 78 L300 106 M284 87 L300 81 L316 87" stroke="#CA6F86" stroke-width="2" fill="none"/>
+                <path d="M278 113 L300 106 L322 113" stroke="#CA6F86" stroke-width="2" fill="none"/>
+                <!-- Niña/o pequeño (centro) -->
+                <circle cx="200" cy="105" r="13" fill="#FDDFE4" stroke="#CA6F86" stroke-width="1"/>
+                <path d="M200 118 L200 137 M191 126 L200 122 L209 126" stroke="#CA6F86" stroke-width="1.8" fill="none"/>
+                <path d="M185 141 L200 137 L215 141" stroke="#CA6F86" stroke-width="1.8" fill="none"/>
+                <!-- Gatito 1 (sobre la casa) -->
+                <circle cx="135" cy="90" r="8" fill="#E8A87C" stroke="#A95C3A" stroke-width="1"/>
+                <polygon points="128,86 135,80 142,86" fill="#E8A87C" stroke="#A95C3A" stroke-width="0.8"/>
+                <circle cx="131" cy="88" r="1.5" fill="#2F1C11"/>
+                <circle cx="139" cy="88" r="1.5" fill="#2F1C11"/>
+                <!-- Gatito 2 (cerca del papá) -->
+                <circle cx="330" cy="95" r="7" fill="#C0A080" stroke="#7A5230" stroke-width="1"/>
+                <polygon points="325,92 330,87 335,92" fill="#C0A080" stroke="#7A5230" stroke-width="0.8"/>
+                <circle cx="327" cy="93" r="1.2" fill="#1E130E"/>
+                <circle cx="333" cy="93" r="1.2" fill="#1E130E"/>
+                <!-- Corazones amor -->
+                <path d="M160 30 L163 35 L167 30 L171 36 L167 41 L171 46 L167 51 L163 46 L160 51 L156 46 L152 41 L156 36 L152 30 L156 25 Z" fill="#FF6680" />
+                <path d="M240 32 L242 36 L245 32 L248 36 L245 40 L248 44 L245 48 L242 44 L240 48 L237 44 L234 40 L237 36 L234 32 L237 28 Z" fill="#FF7B8A" />
+                <!-- Texto familia -->
+                <text x="185" y="158" font-size="7" fill="#B14B62" font-weight="bold" font-family="'Poppins', sans-serif">🐱 + familia para siempre</text>
+            </svg>
+            <div class="family-caption">
+                <i class="fas fa-home"></i> Tú, yo, nuestros hijos y nuestros michis · Un solo corazón
+            </div>
+        </div>
+
+        <!-- Zona de GIFS de gatitos animados (tiernos) -->
+        <div class="kittens-gif-area">
+            <div style="text-align:center">
+                <img class="cat-gif" src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif?cid=790b7611mnhx5p2h96fjxq5xz4lrzw14r1v2pzdi56qskdp1&ep=v1_gifs_search&rid=giphy.gif&ct=g" alt="gatito jugando" loading="lazy">
+                <div class="gif-label">🐾 Te abraza</div>
+            </div>
+            <div style="text-align:center">
+                <img class="cat-gif" src="https://media.giphy.com/media/5gTsaqZkQYIIQ/giphy.gif?cid=790b7611gi7iqy34s7pcdkondt5xrhh81fajqvp6qx49ifkb&ep=v1_gifs_search&rid=giphy.gif&ct=g" alt="gatito corazón" loading="lazy">
+                <div class="gif-label">💕 amor gatuno</div>
+            </div>
+            <div style="text-align:center">
+                <img class="cat-gif" src="https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif?cid=790b7611j9cb0mcr7nm64eqk2ipcfe6p1f2pkzja7v4s0d4d&ep=v1_gifs_search&rid=giphy.gif&ct=g" alt="gatito feliz" loading="lazy">
+                <div class="gif-label">🌟 felicidad</div>
+            </div>
+        </div>
+
+        <div class="greeting">
+            Mi princesa, mi familia
+        </div>
+
+        <div class="message">
+            Hoy que el día pesa y la tristeza intenta colarse, quiero que me escuches con el alma: <span class="highlight">nunca, jamás, eres una carga para mí</span>. En ningún sentido, ni en los días grises ni en los brillantes. Eres mi compañera, mi refugio y mi paz.
+        </div>
+
+        <div class="message">
+            Gracias a ti <span class="highlight">estoy feliz de verdad</span>. Cada sonrisa tuya ilumina mis mañanas, y cada abrazo tuyo me da fuerzas. No hay nadie más con quien quiera compartir mis días, mis noches y mis sueños.
+        </div>
+
+        <div class="promise-box">
+            <i class="fas fa-ring" style="font-size: 2rem; color:#e85c73;"></i>
+            <h3>Serás mi esposa</h3>
+            <p style="font-weight: 500;">Y formaremos una familia muyyy bonitaaa, con gatitooooos tal vez hijooos jajajs, eres la razón por la que mi corazón late tranquilo. <strong>Te elijo hoy, mañana y toda la vida</strong>.</p>
+            <div style="margin-top: 10px;">
+                🐈 <i class="fas fa-heart"></i> 👰🏻‍♀️🤵 <i class="fas fa-heart"></i> 🐈‍⬛
+            </div>
+        </div>
+
+        <div class="message" style="font-style: italic;">
+            “Cuando sientas que el mundo es pesado, ven a mis brazos. Yo cargo contigo tus penas con gusto porque tú cargas conmigo mi alegría. Gracias por existir, mi futura esposa.”
+        </div>
+
+        <div style="text-align: center; margin: 15px 0 5px;">
+            <button class="btn-hug" id="magicButton">
+                <i class="fas fa-cat"></i> Un beso con patitas y corazón
+            </button>
+            <div id="magicResponse" class="extra-response" style="display: none;">
+                🐱❤️ ¡Eres el amor de mi vida! Formaremos una familia hermosa con todo el cariño del mundo. Tú no eres una carga, eres mi hogar. ¡Te amo infinito, mi esposa!
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-feather-alt"></i> Para siempre, mi amor · tu y yooo <i class="fas fa-heart"></i>
+        <i class="fas fa-paw"></i>
+    </div>
+</div>
+
+<script>
+    const loveBtn = document.getElementById('magicButton');
+    const responseDiv = document.getElementById('magicResponse');
+
+    loveBtn.addEventListener('click', () => {
+        if (responseDiv.style.display === 'none' || responseDiv.style.display === '') {
+            responseDiv.style.display = 'block';
+            responseDiv.style.transform = 'scale(0.97)';
+            setTimeout(() => { responseDiv.style.transform = 'scale(1)'; }, 150);
+            // Cambio temporal del botón
+            const original = loveBtn.innerHTML;
+            loveBtn.innerHTML = '<i class="fas fa-heart"></i> ¡MI ESPOSA, MI VIDA! <i class="fas fa-heart"></i>';
+            setTimeout(() => {
+                loveBtn.innerHTML = original;
+            }, 2800);
+        } else {
+            responseDiv.style.transform = 'scale(1.02)';
+            setTimeout(() => { responseDiv.style.transform = 'scale(1)'; }, 200);
+            loveBtn.innerHTML = '<i class="fas fa-kiss-wink-heart"></i> Tú y yo + michis = familia perfecta';
+            setTimeout(() => {
+                loveBtn.innerHTML = '<i class="fas fa-cat"></i> Un beso con patitas y corazón';
+            }, 2200);
+        }
+    });
+
+    // Mensajes rotativos de amor (extra)
+    const rotatingMessages = [
+        "🐱 Nuestros futuros gatitos tendrán toda la felicidad de un hogar lleno de amor.",
+        "💍 No puedo esperar a llamarte mi esposa todos los días.",
+        "🌸 Gracias a ti soy la versión más feliz de mí mismo.",
+        "🏠 Construiremos una casa con risas, patitas y abrazos infinitos."
+    ];
+    let msgIdx = 0;
+
+    function showExtraLove() {
+        const existing = document.querySelector('.rotating-love-card');
+        if (existing) existing.remove();
+        const bubble = document.createElement('div');
+        bubble.className = 'rotating-love-card';
+        bubble.style.marginTop = '0.8rem';
+        bubble.style.backgroundColor = '#ffeef2';
+        bubble.style.padding = '0.5rem 1rem';
+        bubble.style.borderRadius = '60px';
+        bubble.style.fontSize = '0.8rem';
+        bubble.style.fontWeight = '500';
+        bubble.style.textAlign = 'center';
+        bubble.style.color = '#ba5a73';
+        bubble.style.transition = '0.2s';
+        bubble.innerHTML = `<i class="fas fa-cat"></i> ${rotatingMessages[msgIdx]}`;
+        const container = document.querySelector('.letter-body');
+        container.appendChild(bubble);
+        msgIdx = (msgIdx + 1) % rotatingMessages.length;
+        setTimeout(() => {
+            if(bubble) bubble.style.opacity = '0';
+            setTimeout(() => { if(bubble) bubble.remove(); }, 600);
+        }, 5500);
+    }
+
+    setTimeout(showExtraLove, 3500);
+    setInterval(showExtraLove, 14000);
+</script>
+</body>
+</html>
